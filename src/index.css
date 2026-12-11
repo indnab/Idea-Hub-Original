@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3, h4 { color: var(--color-fg); font-weight: 600; letter-spacing: var(--tracking-tight); margin: 0; }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--color-primary-100); }
+  button, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* ---------- Small set of shared component classes ---------- */
+@layer components {
+  /* Card surface, also usable on plain elements */
+  .ih-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+  }
+  /* Idea card: left accent bar in the brand gradient (design language) */
+  .ih-idea-card {
+    position: relative;
+    overflow: hidden;
+    border-color: #c8ccf0;
+  }
+  .ih-idea-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--idea-accent);
+  }
+  /* Overline label (section labels, sidebar group titles) */
+  .ih-overline {
+    font-size: var(--text-2xs);
+    line-height: var(--text-2xs--line-height);
+    font-weight: 600;
+    letter-spacing: var(--tracking-overline);
+    text-transform: uppercase;
+  }
+  /* AI surface: violet-tinted panel with a thin violet border */
+  .ih-ai-surface {
+    background: var(--ai-surface);
+    border: 1px solid var(--ai-border);
+    border-radius: var(--card-radius);
+  }
+  /* Skeleton shimmer */
+  .ih-skeleton {
+    background: linear-gradient(90deg, var(--color-gray-100) 25%, var(--color-gray-50) 50%, var(--color-gray-100) 75%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: var(--radius-sm);
+  }
+  /* Thin scrollbars for panels */
+  .ih-scroll { scrollbar-width: thin; scrollbar-color: var(--color-gray-300) transparent; }
+  .ih-scroll-dark { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.15) transparent; }
+  /* Hide a horizontal scrollbar while keeping the strip scrollable (tabs, chips) */
+  .ih-no-scrollbar { scrollbar-width: none; }
+  .ih-no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Progressive forms: a newly opened item eases in. */
+@keyframes ih-reveal-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.ih-reveal { animation: ih-reveal-in 0.25s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .ih-reveal { animation: none; }
+}
